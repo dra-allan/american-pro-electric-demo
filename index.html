@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>American Pro Electric | Electrician in Boise, ID | Treasure Valley</title>
+<meta name="description" content="American Pro Electric, a master electrician in Boise, Idaho. Panel upgrades, wiring, lighting, EV chargers, troubleshooting, generators and remodels across the Treasure Valley. 24/7 emergency. Call (208) 515-1111." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0b1030;
+    --ink-2: #101a4d;
+    --ink-3: #1a2a6b;
+    --blue: #2058ff;
+    --blue-deep: #1742d0;
+    --volt: #ffd60a;
+    --volt-deep: #e6b800;
+    --paper: #f4f7ff;
+    --white: #ffffff;
+    --stone: #55628a;
+    --line: #dfe6f7;
+    --ok: #14843b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .brand-name { font-family: "Space Grotesk", "Inter", sans-serif; }
+
+  a { color: inherit; }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ink);
+    color: var(--white);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px -18px rgba(11,16,48,0.7);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; height: 68px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--volt); color: var(--ink);
+    display: grid; place-items: center; flex: none;
+    box-shadow: 0 0 0 1px rgba(255,214,10,0.35), 0 6px 16px -8px rgba(255,214,10,0.7);
+  }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand-name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.15; }
+  .brand-sub { font-size: 11px; font-weight: 600; color: #aeb8e0; letter-spacing: 0.02em; }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { text-decoration: none; font-size: 14.5px; font-weight: 500; color: #d4dbf5; position: relative; padding: 4px 0; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -2px;
+    width: 100%; height: 2px; background: var(--volt);
+    border-radius: 2px; transform: scaleX(0); transform-origin: right;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .nav-links a:hover { color: var(--volt); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+  .nav-phone { text-decoration: none; font-weight: 700; font-size: 15px; color: var(--white); white-space: nowrap; }
+  .nav-phone:hover { color: var(--volt); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; font-weight: 700; font-size: 15px; line-height: 1;
+    padding: 14px 22px; border-radius: 10px; cursor: pointer;
+    text-decoration: none; border: 1px solid transparent;
+    position: relative; overflow: hidden; isolation: isolate;
+    transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .btn::before {
+    content: ""; position: absolute; top: 0; left: -80%; width: 55%; height: 100%;
+    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-20deg); z-index: 1; pointer-events: none;
+    transition: left .55s ease;
+  }
+  .btn:hover::before { left: 130%; }
+  .btn:active { transform: scale(0.98); }
+  .btn-volt { background: var(--volt); color: var(--ink); }
+  .btn-volt:hover { background: #ffe34a; box-shadow: 0 10px 24px -12px rgba(255,214,10,0.8); }
+  .btn-outline { border-color: rgba(11,16,48,0.3); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); box-shadow: 0 0 0 3px rgba(32,88,255,0.15), 0 10px 24px -14px rgba(32,88,255,0.5); }
+  .btn-ink { background: var(--ink); color: var(--white); }
+  .btn-ink:hover { background: var(--ink-3); box-shadow: 0 12px 26px -16px rgba(11,16,48,0.6); }
+  .btn-blue { background: var(--blue); color: var(--white); }
+  .btn-blue:hover { background: #3d6dff; box-shadow: 0 12px 26px -16px rgba(32,88,255,0.7); }
+  .btn-white { background: var(--white); color: var(--blue-deep); }
+  .btn-white:hover { background: #f0f5ff; box-shadow: 0 12px 26px -16px rgba(255,255,255,0.6); }
+  .btn-sm { padding: 10px 16px; font-size: 14px; border-radius: 8px; }
+  .btn-lg { padding: 16px 26px; font-size: 16px; }
+
+  .burger { display: none; background: none; border: 0; cursor: pointer; padding: 6px; }
+  .burger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; border-radius: 2px; }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--paper); overflow: hidden; position: relative; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(32,88,255,0.16), transparent 60%),
+      radial-gradient(760px 400px at -8% 110%, rgba(255,214,10,0.14), transparent 60%);
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 48px; align-items: stretch;
+    padding: 72px 24px 84px;
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--blue-deep); margin-bottom: 18px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .hero h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.06;
+    max-width: 17ch; margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.lede {
+    font-size: 17px; color: var(--stone); max-width: 46ch; margin-bottom: 30px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .trust-row { display: flex; flex-wrap: wrap; gap: 26px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .trust-item { display: flex; flex-direction: column; gap: 2px; }
+  .trust-item .num { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .trust-item .lbl { font-size: 12.5px; color: var(--stone); }
+  .trust-item .stars { color: var(--volt-deep); font-size: 15px; letter-spacing: 2px; }
+
+  .hero-visual { position: relative; height: 100%; min-height: 480px; }
+  .hero-visual svg.scene {
+    width: 100%; height: 100%; display: block;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -30px rgba(11,16,48,0.55);
+    animation: heroZoom 7s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1); } }
+  .hero-visual::after {
+    content: ""; position: absolute; inset: 0; border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16);
+    pointer-events: none;
+  }
+  .chip {
+    position: absolute; z-index: 2;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--ink); color: var(--volt);
+    border-radius: 999px; padding: 9px 14px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em;
+    box-shadow: 0 14px 30px -14px rgba(11,16,48,0.6);
+    animation: float 5s ease-in-out infinite;
+  }
+  .chip svg { width: 14px; height: 14px; }
+  .chip.c1 { top: 26px; right: 26px; }
+  .chip.c2 { top: 118px; left: -14px; animation-delay: -1.4s; }
+  .chip.c3 { bottom: 118px; right: 18px; animation-delay: -2.6s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .photo-badge {
+    position: absolute; left: 18px; bottom: 18px; z-index: 2;
+    background: var(--volt); color: var(--ink);
+    border-radius: 12px; padding: 14px 18px; max-width: 260px;
+    box-shadow: 0 18px 40px -16px rgba(11,16,48,0.6);
+    animation: badgeIn .6s cubic-bezier(.16,1,.3,1) .45s backwards;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .photo-badge:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -18px rgba(11,16,48,0.7); }
+  .photo-badge strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .photo-badge span { font-size: 12.5px; font-weight: 600; }
+  @keyframes badgeIn { from { opacity: 0; transform: translateY(16px); } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 84px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 46px; }
+  .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 14px; }
+  .sec-head p { color: var(--stone); font-size: 16px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1200px; }
+  .svc {
+    background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease;
+  }
+  .svc:hover { transform: translateY(-6px) rotateX(2deg); box-shadow: 0 28px 52px -32px rgba(11,16,48,0.45); border-color: #ccd7f5; }
+  .svc-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--blue); color: var(--volt); display: grid; place-items: center; transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s ease, color .3s ease; }
+  .svc:hover .svc-icon { transform: rotate(-6deg) scale(1.08); background: var(--volt); color: var(--ink); }
+  .svc-icon svg { width: 24px; height: 24px; }
+  .svc h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .svc p { font-size: 14px; color: var(--stone); line-height: 1.55; }
+  .svc .tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); }
+  .svc.featured { background: var(--ink); border-color: var(--ink); }
+  .svc.featured h3 { color: var(--white); }
+  .svc.featured p { color: #aeb8e0; }
+  .svc.featured .svc-icon { background: var(--volt); color: var(--ink); }
+  .svc.featured:hover .svc-icon { background: var(--white); color: var(--ink); transform: rotate(-6deg) scale(1.08); }
+  .svc.featured .tag { color: var(--volt); }
+
+  .split { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; align-items: center; }
+  .split .side h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 16px; }
+  .split .side p { color: var(--stone); margin-bottom: 14px; font-size: 15.5px; }
+  .checklist { list-style: none; display: grid; gap: 10px; margin: 22px 0 26px; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 500; }
+  .checklist .check { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #e4f4e8; color: var(--ok); display: grid; place-items: center; margin-top: 1px; }
+  .checklist .check svg { width: 12px; height: 12px; }
+  .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .stat { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease; }
+  .stat:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -30px rgba(11,16,48,0.4); border-color: var(--blue); }
+  .stat .num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--blue-deep); }
+  .stat .lbl { font-size: 13px; color: var(--stone); margin-top: 2px; }
+  .stat.accent { background: var(--blue); border-color: var(--blue); }
+  .stat.accent .num { color: var(--volt); }
+  .stat.accent .lbl { color: #dfe6ff; }
+
+  .dark { background: var(--ink); color: var(--white); }
+  .dark .sec-head h2 { color: var(--white); }
+  .dark .sec-head p { color: #aeb8e0; }
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rev {
+    background: var(--ink-2); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 26px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+  }
+  .rev:hover { transform: translateY(-5px); border-color: rgba(255,214,10,0.4); box-shadow: 0 24px 44px -30px rgba(0,0,0,0.6); }
+  .rev .top { display: flex; align-items: center; justify-content: space-between; }
+  .rev .stars { color: var(--volt); font-size: 14px; letter-spacing: 2px; }
+  .rev .who { font-size: 13.5px; color: #aeb8e0; }
+  .rev .who strong { color: var(--white); }
+  .rev blockquote { font-size: 14.5px; line-height: 1.6; color: #d4dbf5; }
+  .rev .tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--volt); }
+
+  .area-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .area { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-weight: 600; font-size: 14.5px; display: flex; align-items: center; gap: 10px; transition: transform .22s cubic-bezier(.2,.8,.2,1), background .22s ease, color .22s ease, border-color .22s ease; }
+  .area:hover { background: var(--blue); border-color: var(--blue); color: var(--white); transform: translateY(-3px) scale(1.03); }
+  .area svg { width: 16px; height: 16px; color: var(--blue); flex: none; transition: color .22s ease; }
+  .area:hover svg { color: var(--volt); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-cards { display: grid; gap: 14px; }
+  .cc { display: flex; gap: 14px; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease; }
+  .cc:hover { transform: translateX(4px); box-shadow: 0 20px 38px -28px rgba(11,16,48,0.4); border-color: var(--blue); }
+  .cc .ci { width: 42px; height: 42px; flex: none; border-radius: 11px; background: var(--blue); color: var(--volt); display: grid; place-items: center; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s ease, color .25s ease; }
+  .cc:hover .ci { transform: rotate(-6deg) scale(1.08); background: var(--volt); color: var(--ink); }
+  .cc .ci svg { width: 20px; height: 20px; }
+  .cc h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .cc p, .cc a { font-size: 14.5px; color: var(--stone); text-decoration: none; }
+  .cc a:hover { color: var(--blue); }
+
+  .form { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: 0 24px 48px -32px rgba(11,16,48,0.35); }
+  .form h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .form > p { font-size: 14px; color: var(--stone); margin-bottom: 20px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .field input, .field textarea, .field select {
+    width: 100%; font-family: inherit; font-size: 15px; color: var(--ink);
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--paper); transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--blue); background: var(--white);
+    box-shadow: 0 0 0 3px rgba(32,88,255,0.2);
+  }
+  .field textarea { resize: vertical; min-height: 96px; }
+  .form-note { font-size: 12.5px; color: var(--stone); margin-top: 12px; }
+  .form-note a { color: var(--blue); }
+
+  footer { background: var(--ink); color: #aeb8e0; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-size: 13.5px; }
+  .foot a { color: #d4dbf5; text-decoration: none; }
+  .foot a:hover { color: var(--volt); }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .chip, .hero-visual svg.scene, .photo-badge { animation: none; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 920px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 56px 24px 64px; }
+    .hero-visual { max-width: 460px; margin: 0 auto; height: auto; min-height: 0; }
+    .hero-visual svg.scene { height: auto; aspect-ratio: 4 / 4.6; }
+    .chip.c2 { left: 6px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .split { grid-template-columns: 1fr; gap: 36px; }
+    .rev-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .area-wrap { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; position: absolute; top: 68px; left: 0; right: 0; background: var(--ink); flex-direction: column; align-items: flex-start; padding: 18px 24px 24px; gap: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .burger { display: block; }
+    .nav-phone { display: none; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 64px 0; }
+    .services-grid { grid-template-columns: 1fr; }
+    .rev-grid { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr; }
+    .area-wrap { grid-template-columns: 1fr; }
+    .photo-badge { left: 12px; bottom: 12px; max-width: 62%; }
+    .hero-actions .btn { width: 100%; }
+    .chip.c3 { right: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22l9-12.5H12.2L13 2z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">American Pro Electric</span><br/>
+        <span class="brand-sub">Boise, ID · Treasure Valley</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#about">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+12085151111">(208) 515-1111</a>
+      <a class="btn btn-volt btn-sm" href="#contact">Free Estimate</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow reveal"><span class="dot"></span>Master Electrician · Boise · 24/7 Emergency</span>
+      <h1 class="reveal d1">Power that <em>works</em>. Lights that stay on. A home that feels <em>safe</em>.</h1>
+      <p class="lede reveal d2">Boise's master electrician for the jobs other guys dodge: panel upgrades, wiring, lighting, EV chargers, generators, and remodels. Most calls answered by Fred himself, and every job backed by a workmanship guarantee.</p>
+      <div class="hero-actions reveal d3">
+        <a class="btn btn-volt btn-lg" href="tel:+12085151111">Call Now</a>
+        <a class="btn btn-outline btn-lg" href="#contact">Get a Free Estimate</a>
+      </div>
+      <div class="trust-row reveal d3">
+        <div class="trust-item">
+          <span class="stars">★★★★☆</span>
+          <span class="num">4.2</span>
+          <span class="lbl">35 Google reviews</span>
+        </div>
+        <div class="trust-item">
+          <span class="num">A+</span>
+          <span class="lbl">BBB rating</span>
+        </div>
+        <div class="trust-item">
+          <span class="num">24/7</span>
+          <span class="lbl">Emergency service</span>
+        </div>
+        <div class="trust-item">
+          <span class="num">100%</span>
+          <span class="lbl">Workmanship guarantee</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal d2" aria-hidden="true">
+      <svg class="scene" viewBox="0 0 520 560" role="img" aria-label="Illustration of a house powered on by a lightning bolt">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b1030"/>
+            <stop offset="0.55" stop-color="#101a4d"/>
+            <stop offset="1" stop-color="#1a2a6b"/>
+          </linearGradient>
+          <linearGradient id="winGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe34a"/>
+            <stop offset="1" stop-color="#ffb627"/>
+          </linearGradient>
+          <radialGradient id="boltGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffd60a" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#ffd60a" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+        </defs>
+        <rect width="520" height="560" rx="18" fill="url(#sky)"/>
+        <circle cx="428" cy="86" r="2" fill="#aeb8e0" opacity="0.8"/>
+        <circle cx="88" cy="130" r="1.6" fill="#aeb8e0" opacity="0.7"/>
+        <circle cx="196" cy="64" r="1.4" fill="#aeb8e0" opacity="0.7"/>
+        <circle cx="352" cy="172" r="1.5" fill="#aeb8e0" opacity="0.6"/>
+        <circle cx="104" cy="66" r="2.4" fill="#ffe34a" opacity="0.9"/>
+        <path d="M268 290 h92 v6 h-92 z" fill="#ffd60a" opacity="0.35" filter="url(#soft)"/>
+        <path d="M268 280 l-30 34 h26 v34 l30 -36 h-26 z" fill="#ffd60a"/>
+        <g stroke="#3d5bd0" stroke-width="3" fill="none" opacity="0.9">
+          <line x1="330" y1="280" x2="330" y2="180"/>
+          <line x1="330" y1="180" x2="330" y2="150"/>
+          <path d="M330 150 q14 22 14 46" stroke="#aeb8e0" stroke-width="2" opacity="0.7"/>
+        </g>
+        <g>
+          <rect x="318" y="140" width="24" height="8" rx="2" fill="#3d5bd0"/>
+          <line x1="322" y1="140" x2="322" y2="132" stroke="#3d5bd0" stroke-width="3"/>
+          <line x1="338" y1="140" x2="338" y2="132" stroke="#3d5bd0" stroke-width="3"/>
+        </g>
+        <ellipse cx="260" cy="452" rx="250" ry="26" fill="#0a0e26" opacity="0.55"/>
+        <path d="M120 452 L120 340 L400 340 L400 452 Z" fill="#16224f"/>
+        <path d="M120 340 L260 262 L400 340 Z" fill="#2058ff"/>
+        <path d="M260 262 L260 248 L400 340 Z" fill="#1742d0"/>
+        <rect x="150" y="356" width="82" height="74" rx="6" fill="url(#winGlow)"/>
+        <rect x="286" y="362" width="70" height="66" rx="6" fill="#0f1840"/>
+        <rect x="286" y="362" width="70" height="30" rx="6" fill="#1c2a63"/>
+        <rect x="216" y="400" width="34" height="52" rx="4" fill="#0f1840"/>
+        <circle cx="238" cy="426" r="2.6" fill="#ffd60a"/>
+        <g fill="#aeb8e0" opacity="0.85">
+          <rect x="160" y="332" width="10" height="10" rx="2"/>
+          <rect x="182" y="332" width="10" height="10" rx="2"/>
+        </g>
+      </svg>
+      <span class="chip c1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22l9-12.5H12.2L13 2z"/></svg>Master Electrician</span>
+      <span class="chip c2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22l9-12.5H12.2L13 2z"/></svg>24/7 Emergency</span>
+      <span class="chip c3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22l9-12.5H12.2L13 2z"/></svg>Same-day visits</span>
+      <div class="photo-badge">
+        <strong>Fred Molina, Master Electrician</strong>
+        <span>Licensed · Insured · Code-current</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>One call for every wire in your home.</h2>
+      <p>From a single tripping breaker to a full remodel, American Pro Electric handles the whole spectrum of residential and commercial electrical work.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M12 9v6M17 9v6M2 12h20"/></svg></span>
+        <h3>Panel Upgrades &amp; Repair</h3>
+        <p>Old breakers can't handle modern loads. We swap them for panels that power your whole house without tripping.</p>
+        <span class="tag">Most requested</span>
+      </div>
+      <div class="svc reveal d1">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 7v11H5V10z"/><path d="M8 14h8M8 18h6M12 10V3"/></svg></span>
+        <h3>Whole-Home Wiring &amp; Remodels</h3>
+        <p>New builds, additions, kitchens, and basements: wired clean, permitted, and inspected.</p>
+      </div>
+      <div class="svc reveal d2">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M8 10h8l-1.5 4h-5zM10.5 21h3M12 14v3"/></svg></span>
+        <h3>Indoor &amp; Outdoor Lighting</h3>
+        <p>Fixtures, security lights, and landscape lighting that turn your house into a home after dark.</p>
+      </div>
+      <div class="svc featured reveal">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v6M21 5h-6M4 21v-9h6v9M10 15h5"/><rect x="2" y="9" width="9" height="12" rx="1.5"/><rect x="13" y="2" width="9" height="8" rx="1.5"/></svg></span>
+        <h3>EV Charger Installation</h3>
+        <p>A Level 2 charger installed right, so your car charges overnight and you wake up ready to go.</p>
+        <span class="tag">Ready for your car</span>
+      </div>
+      <div class="svc reveal d1">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l6 9-6 9-6-9z"/><path d="M17 3l6 9-6 9"/></svg></span>
+        <h3>Troubleshooting &amp; Repairs</h3>
+        <p>Tripping breakers, dead outlets, flickering lights: found and fixed, usually on the first visit.</p>
+      </div>
+      <div class="svc reveal d2">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M8 10h8l-1.5 4h-5zM10.5 21h3M12 14v3"/></svg></span>
+        <h3>Backup Generators</h3>
+        <p>Whole-home standby installs so the lights and the heat stay on when the grid doesn't.</p>
+        <span class="tag">24/7</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-5 6 5v13M10 21v-5h4v5M9 8h.01M14 8h.01"/></svg></span>
+        <h3>Tenant &amp; Commercial Work</h3>
+        <p>Commercial remodels, tenant improvements, and retail wiring for businesses across the Valley.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container split">
+    <div class="side reveal">
+      <h2>The electrician who answers the phone himself.</h2>
+      <p>Fred started American Pro Electric in 2018 because Boise homeowners kept telling him the same story: electricians who don't show up, don't call back, and don't answer on a weekend. He built the business on the opposite. Show up when you say you will, explain what you're doing, and fix it right the first time.</p>
+      <p>Seven years later, that's still how the phone gets answered. By him.</p>
+      <ul class="checklist">
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Master electrician, owner-operated since 2018</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Free advice over the phone before you pay for a visit</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Residential &amp; commercial, big and small</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Workmanship guarantee on every job</li>
+      </ul>
+      <a class="btn btn-ink" href="tel:+12085151111">Call Fred at (208) 515-1111</a>
+    </div>
+    <div class="reveal d1">
+      <div class="stat-strip">
+        <div class="stat"><div class="num">4.2</div><div class="lbl">★ across 35 Google reviews</div></div>
+        <div class="stat"><div class="num">7+</div><div class="lbl">Years serving the Valley</div></div>
+        <div class="stat accent"><div class="num">24/7</div><div class="lbl">Emergency calls</div></div>
+        <div class="stat"><div class="num">A+</div><div class="lbl">BBB rating</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">Workmanship guarantee</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Person answers the phone</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>What Boise homeowners say</h2>
+      <p>Rated 4.2 across 35 reviews on Google, with an A+ BBB rating. Real themes from real jobs.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal">
+        <div class="top"><span class="stars">★★★★★</span><span class="who"><strong>Shane D.</strong> · Boise</span></div>
+        <blockquote>"Called on a Saturday at 5pm with a dead circuit in my garage. Fred answered, talked me through it, and FaceTimed me to show exactly what was wrong. Fixed in ten minutes, no charge."</blockquote>
+        <span class="tag">Saturday rescue</span>
+      </div>
+      <div class="rev reveal d1">
+        <div class="top"><span class="stars">★★★★★</span><span class="who"><strong>Dave M.</strong> · Boise</span></div>
+        <blockquote>"Our hot tub kept tripping the GFCI in the panel. Fred came out the same day and installed a new GFCI. It hasn't tripped once since."</blockquote>
+        <span class="tag">Hot tub GFCI</span>
+      </div>
+      <div class="rev reveal d2">
+        <div class="top"><span class="stars">★★★★★</span><span class="who"><strong>Matthew B.</strong> · Boise</span></div>
+        <blockquote>"Another electrician left a power outage in our back room unfixed. Fred found it in one visit and had the lights back on that afternoon."</blockquote>
+        <span class="tag">Hard-to-find fix</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Proudly serving the Treasure Valley</h2>
+      <p>Based in Boise, working across Ada and Canyon counties, with regular trips up to McCall.</p>
+    </div>
+    <div class="area-wrap">
+      <div class="area reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Boise</div>
+      <div class="area reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Meridian</div>
+      <div class="area reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Eagle</div>
+      <div class="area reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Nampa</div>
+      <div class="area reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kuna</div>
+      <div class="area reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Garden City</div>
+      <div class="area reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Star</div>
+      <div class="area reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>McCall</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Get your free estimate</h2>
+      <p>Tell us what you need. We'll get back to you fast, or call now and talk to a real electrician.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-cards">
+          <div class="cc">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c1 .3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div>
+              <h4>Call anytime</h4>
+              <a href="tel:+12085151111">(208) 515-1111</a>
+            </div>
+          </div>
+          <div class="cc">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div>
+              <h4>Service area</h4>
+              <p>7606 W Settlers Ave, Boise, ID 83704<br/>Serving all of the Treasure Valley</p>
+            </div>
+          </div>
+          <div class="cc">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <h4>Hours</h4>
+              <p>Open 24 hours, emergency calls every day</p>
+            </div>
+          </div>
+          <div class="cc">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:Freddiemolina7881@gmail.com">hello@americanproelectric-demo.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="form reveal d1" id="estForm">
+        <h3>Request an estimate</h3>
+        <p>No pressure, no obligation. We'll call you back.</p>
+        <div class="field">
+          <label for="fName">Name</label>
+          <input type="text" id="fName" name="name" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone</label>
+          <input type="tel" id="fPhone" name="phone" placeholder="(208) 000-0000" required />
+        </div>
+        <div class="field">
+          <label for="fService">What do you need?</label>
+          <select id="fService" name="service">
+            <option>Panel upgrade / repair</option>
+            <option>Whole-home wiring / remodel</option>
+            <option>EV charger installation</option>
+            <option>Lighting</option>
+            <option>Troubleshooting / repairs</option>
+            <option>Backup generator</option>
+            <option>Tenant / commercial work</option>
+            <option>Emergency</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMsg">Details</label>
+          <textarea id="fMsg" name="message" placeholder="Briefly describe the job..."></textarea>
+        </div>
+        <button class="btn btn-blue btn-lg" type="submit" style="width:100%">Request Free Estimate</button>
+        <p class="form-note" id="formNote">Or call <a href="tel:+12085151111">(208) 515-1111</a> to talk now.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <span>© <span id="yr">2026</span> American Pro Electric · Boise, Idaho</span>
+    <span><a href="tel:+12085151111">(208) 515-1111</a> · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navLinks');
+  burger.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  var form = document.getElementById('estForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var service = document.getElementById('fService').value;
+    var msg = document.getElementById('fMsg').value.trim();
+    var body = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nService: ' + service + '\nDetails: ' + msg);
+    var note = document.getElementById('formNote');
+    try {
+      window.location.href = 'mailto:Freddiemolina7881@gmail.com?subject=' + encodeURIComponent('Estimate request, ' + service) + '&body=' + body;
+      note.textContent = 'Opening your email app...';
+    } catch (err) {
+      note.textContent = 'Please call (208) 515-1111 to request an estimate.';
+    }
+  });
+</script>
+</body>
+</html>
